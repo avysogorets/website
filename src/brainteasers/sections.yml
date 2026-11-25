@@ -1,0 +1,8 @@
+# Sections of the brainteasers page, in display order.
+# Each `dir` is a folder next to this file holding one .md file per problem.
+# Problems are numbered automatically in filename order (01-..., 02-..., ...);
+# the part of the filename after the number becomes the link anchor (#cards).
+sections:
+  - {dir: logic, title: General Logic}
+  - {dir: algorithms, title: Algorithms}
+  - {dir: probability, title: Probability & Statistics}

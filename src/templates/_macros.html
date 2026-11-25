@@ -1,0 +1,18 @@
+{% macro social_icon(name) -%}
+{%- if name == 'github' %}<i class="bx bxl-github" aria-hidden="true"></i>
+{%- elif name == 'linkedin' %}<i class="bx bxl-linkedin-square" aria-hidden="true"></i>
+{%- elif name == 'email' %}<i class="bx bx-envelope" aria-hidden="true"></i>
+{%- elif name == 'leetcode' %}<iconify-icon icon="simple-icons:leetcode" aria-hidden="true"></iconify-icon>
+{%- endif %}
+{%- endmacro %}
+
+{% macro brand_panel(tone) -%}
+{# tone: "light" = light panel with the black AV mark (for dark pages), "dark" = the reverse #}
+<aside class="brand-panel brand-panel--{{ tone }}" aria-hidden="true">
+    <img src="/imgs/av/{{ 'vert_bb_logo' if tone == 'light' else 'vert_ww_logo' }}.png" alt="">
+</aside>
+{%- endmacro %}
+
+{% macro highlight_me(authors, me) -%}
+{%- for part in authors.split(me) -%}{{ part }}{% if not loop.last %}<span class="me">{{ me }}</span>{% endif %}{%- endfor -%}
+{%- endmacro %}

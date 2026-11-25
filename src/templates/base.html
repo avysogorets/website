@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="{{ page.viewport or 'width=device-width, initial-scale=1' }}">
+    {% set full_title = page.title ~ ' · ' ~ site.name if page.title and page.url != '/' else site.name %}
+    <title>{{ full_title }}</title>
+    <meta name="description" content="{{ description }}">
+    {% if page.keywords %}<meta name="keywords" content="{{ page.keywords }}">{% endif %}
+    <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+    <meta property="og:type" content="{{ 'article' if page.section else 'website' }}">
+    <meta property="og:site_name" content="{{ site.name }}">
+    <meta property="og:title" content="{{ page.title or site.name }}">
+    <meta property="og:description" content="{{ description }}">
+    <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+    <meta property="og:image" content="{{ site.url }}/imgs/av/og-card.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="theme-color" content="#141414">
+
+    <link rel="icon" href="/favicon-lightmode.ico" media="(prefers-color-scheme: light)">
+    <link rel="icon" href="/favicon-darkmode.ico" media="(prefers-color-scheme: dark)">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+
+    {% if page.math %}
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]'], ['$$', '$$']] },
+            chtml: { scale: 0.95 },
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    {% endif %}
+    {% if page.code %}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+    {% endif %}
+    <link rel="stylesheet" href="/style.css?v={{ v['style.css'] }}">
+    {% block head %}{% endblock %}
+
+    {% if site.analytics_id %}
+    <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.analytics_id }}"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', '{{ site.analytics_id }}');
+    </script>
+    {% endif %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+    <a class="skip-link" href="#page-content">Skip to content</a>
+    <header class="site-header" id="site-header">
+        <a href="/" class="logo" aria-label="{{ site.name }}, home">
+            <img src="/imgs/av/horz_ww_logo-nb.png" alt="" width="659" height="295">
+            <img src="/imgs/av/horz_ww_logo-hover.png" alt="" width="659" height="295" class="logo-hover">
+        </a>
+        {# not a <button>: the PreferAnswer app grabs every <button> on its page #}
+        <div class="nav-toggle" role="button" tabindex="0" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </div>
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+            {% set here = page.url %}
+            {% for item in site.nav %}
+            {% set active = (item.url == '/' and here == '/') or (item.url != '/' and here.startswith(item.url)) %}
+            <a href="{{ item.url }}"{% if active %} class="active" aria-current="page"{% endif %}>{{ item.title }}</a>
+            {% endfor %}
+        </nav>
+    </header>
+
+    <main id="page-content" class="site-main">
+        {% block main %}{% endblock %}
+    </main>
+
+    {% block footer %}
+    <footer class="site-footer">
+        <span>© {{ year }} {{ site.name }}</span>
+        <span class="footer-links">
+            {% for s in site.socials %}<a href="{{ s.url }}">{{ s.title }}</a>{% endfor %}
+        </span>
+    </footer>
+    {% endblock %}
+
+    <script src="/site.js?v={{ v['site.js'] }}" defer></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

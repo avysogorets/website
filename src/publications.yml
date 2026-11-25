@@ -1,0 +1,55 @@
+# Publications page. Every occurrence of `me` in `authors` is highlighted.
+# `cover` is a thumbnail of the first page (480px wide .webp works well).
+me: Vysogorets, A.
+
+papers:
+  - title: "DRoP: Distributionally Robust Data Pruning"
+    authors: "Vysogorets, A., Ahuja, K., Kempe, J."
+    year: 2024
+    venue: The 13th International Conference on Learning Representations (Spotlight).
+    url: https://arxiv.org/abs/2404.05579
+    cover: /imgs/papers/paper-robust.webp
+
+  - title: Deconstructing the Goldilocks Zone of Neural Network Initialization
+    authors: "Vysogorets, A., Dawid A., Kempe, J."
+    year: 2024
+    venue: The 41st International Conference on Machine Learning.
+    url: https://arxiv.org/abs/2402.03579
+    cover: /imgs/papers/goldilocks-zone-cover.webp
+
+  - title: "Connectivity Matters: Neural Network Pruning Through the Lens of Effective Sparsity"
+    authors: "Vysogorets, A., Kempe, J."
+    year: 2023
+    venue: Journal of Machine Learning Research
+    venue_extra: ", 24, 99:1-99:23."
+    url: https://www.jmlr.org/papers/v24/22-0415.html
+    cover: /imgs/papers/paper-2021.webp
+
+  - title: Kazhdan-Lusztig Polynomials of Matroids Under Deletion
+    authors: "Braden, T., Vysogorets, A."
+    year: 2020
+    venue: Electronic Journal of Combinatorics
+    venue_extra: ", 27, (1)."
+    url: https://www.combinatorics.org/ojs/index.php/eljc/article/view/v27i1p17
+    cover: /imgs/papers/paper-2019.webp
+
+  - title: Towards Efficient Active Learning in NLP via Pretrained Representations
+    authors: "Vysogorets, A., Gopal, A."
+    year: 2023
+    venue: DMLR Workshop @ ICLR 2024.
+    url: https://arxiv.org/abs/2402.15613
+    cover: /imgs/papers/PRepAL-cover.webp
+
+  - title: "ImpressLearn: Continual Learning via Combined Task Impressions"
+    authors: "Bhardwaj, D., Kempe, J., Vysogorets, A., Teng, A., Ezekwem, E.C."
+    year: 2022
+    venue: ArXiv, abs/2210.01987
+    url: https://arxiv.org/abs/2210.01987
+    cover: /imgs/papers/paper-2023.webp
+
+thesis:
+  - title: The Kazhdan-Lusztig Polynomial of a Deletion Matroid
+    authors: "Vysogorets, A."
+    note: Advised by Tom Braden.
+    url: /imgs/UGThesis.pdf
+    cover: /imgs/papers/ug_thesis.webp

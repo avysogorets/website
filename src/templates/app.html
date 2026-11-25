@@ -1,0 +1,15 @@
+{# Full-screen interactive pages (PreferAnswer). The page body is used as-is. #}
+{% extends "base.html" %}
+{% block body_class %}page-app{% endblock %}
+{% block head %}
+{% for css in page.stylesheets or [] %}
+<link rel="stylesheet" href="{{ css }}">
+{% endfor %}
+{% endblock %}
+{% block footer %}{% endblock %}
+{% block main %}{{ content | safe }}{% endblock %}
+{% block scripts %}
+{% for js in page.modules or [] %}
+<script type="module" src="{{ js }}"></script>
+{% endfor %}
+{% endblock %}

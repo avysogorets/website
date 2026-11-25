@@ -1,0 +1,66 @@
+---
+title: PreferAnswer
+layout: app
+section: Preferans
+order: 1
+viewport: width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no
+description: PreferAnswer solves Preferans instances, a trick-taking card game popular in USSR and Russia. Given the deal and game parameters, this program guides you through optimal play and computes the number of tricks each player is expected to take. Great tool for analyzing interesting deals and modeling alternative gameplay scenarios.
+keywords: PreferAnswer, Preferans, Solver, Optimal Play, Vysogorets, Artem.vysogorets.org
+stylesheets:
+  - /blog/preferans/styles/about.css?v2
+  - /blog/preferans/styles/general.css?v1
+  - /blog/preferans/styles/buttons.css?v1
+  - /blog/preferans/styles/middles.css?v1
+  - /blog/preferans/styles/tooltip.css?v1
+modules:
+  - /blog/preferans/js/about.js
+  - /blog/preferans/js/frontend/frontend.js
+---
+    <div style="display: flex; flex-direction: column; height: calc(100% - var(--header-h)); overflow-y: scroll; overflow-x: hidden; overscroll-behavior:none;">
+        <div class="about-container" id="about-container"></div>
+        <div style="display: flex; flex-direction: column; align-items: center; height: 100%; flex-grow: 1;">   
+            <div class="loader" id="loading">
+                <div class="inner one" style="--c:black"></div>
+                <div class="inner two" style="--c:black"></div>
+                <div class="inner three" style="--c:black"></div>
+            </div>
+            <div class="main", id="main">
+            <div class="middle-main", id="middle-main">
+                <div class="hand-container-vert">
+                    <div class="hand-vert-named">
+                        <div class="hand-vert" id="hand-1" style="align-self: start"></div>
+                        <div class="hand-info-horz" id="WEST" style="align-self: start; width: calc(var(--card-width) + 2*var(--border-width));">WEST</div>
+                    </div>
+                    <div class="hand-info-vert-west" id="info-WEST">
+                        <div class="num-tricks-curr" id="num-tricks-curr-WEST">&nbsp;</div>
+                        <div class="flush" id="flush-WEST"></div>
+                        <div class="num-tricks-proj" id="num-tricks-proj-WEST">&nbsp;</div>
+                    </div>
+                </div>
+                <div class="master-middle", id="master-middle">
+                    <!-- ... -->
+                </div>
+                <div class="hand-container-vert">
+                    <div class="hand-info-vert-east" id="info-EAST">
+                        <div class="num-tricks-curr" id="num-tricks-curr-EAST">&nbsp;</div>
+                        <div class="flush" id="flush-EAST"></div>
+                        <div class="num-tricks-proj" id="num-tricks-proj-EAST">&nbsp;</div>
+                    </div>
+                    <div class="hand-vert-named">
+                        <div class="hand-vert" id="hand-2" style="align-self: end;"></div>
+                        <div class="hand-info-horz" id="EAST" style="align-self: end; width: calc(var(--card-width) + 2*var(--border-width));">EAST</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hand-container-horz">
+                <div class="hand-info-horz-south" id="info-SOUTH">
+                    <div class="num-tricks-curr" id="num-tricks-curr-SOUTH">&nbsp;</div>
+                    <div class="flush" id="flush-SOUTH"></div>
+                    <div class="num-tricks-proj" id="num-tricks-proj-SOUTH">&nbsp;</div>
+                </div>
+                <div class="hand-horz" id="hand-0"></div>
+                <div class="hand-info-horz", id="SOUTH">SOUTH</div>
+            </div>
+        </div>  
+        </div>
+    </div>

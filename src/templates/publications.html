@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% from "_macros.html" import brand_panel, highlight_me %}
+{% block body_class %}tone-dark page-publications{% endblock %}
+{% macro pub(p) %}
+<li class="pub">
+    <a class="pub-cover" href="{{ p.url }}" tabindex="-1" aria-hidden="true">
+        <img src="{{ p.cover }}" alt="" loading="lazy" width="120" height="155">
+    </a>
+    <div class="pub-body">
+        <a class="pub-title" href="{{ p.url }}">{{ p.title }}</a>
+        <p class="pub-authors">{{ highlight_me(p.authors, publications.me) }}</p>
+        {% if p.venue %}<p class="pub-venue"><em>{{ p.venue }}</em>{{ p.venue_extra or '' }}</p>{% endif %}
+        {% if p.note %}<p class="pub-venue">{{ p.note }}</p>{% endif %}
+    </div>
+    {% if p.year %}<span class="pub-year">{{ p.year }}</span>{% endif %}
+</li>
+{% endmacro %}
+{% block main %}
+<div class="with-panel">
+    <div class="container">
+        <h1 class="page-title">Selected Publications</h1>
+        <ol class="pubs">
+            {% for p in publications.papers %}{{ pub(p) }}{% endfor %}
+        </ol>
+        <h2 class="section-title">Undergraduate Thesis</h2>
+        <ol class="pubs">
+            {% for p in publications.thesis %}{{ pub(p) }}{% endfor %}
+        </ol>
+    </div>
+    {{ brand_panel('light') }}
+</div>
+{% endblock %}

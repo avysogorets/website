@@ -1,0 +1,13 @@
+{% extends "_article.html" %}
+{% block toc %}
+<ol class="toc-list">
+    {% for h in page.extra.toc %}
+    <li><a href="#{{ h.id }}">{{ h.title }}</a></li>
+    {% endfor %}
+</ol>
+{% endblock %}
+{% block article %}
+<div class="prose">
+    {{ content | safe }}
+</div>
+{% endblock %}

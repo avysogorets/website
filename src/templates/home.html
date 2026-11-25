@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% from "_macros.html" import social_icon, brand_panel %}
+{% block body_class %}tone-dark page-home{% endblock %}
+{% block head %}<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js" defer></script>{% endblock %}
+{% block footer %}{% endblock %}
+{% block main %}
+<div class="with-panel">
+    <section class="home">
+        <div class="home-glow" aria-hidden="true"></div>
+        <h1 class="home-title reveal">Hi, I'm <span class="grad-text">{{ site.name }}</span>,</h1>
+        <div class="home-intro reveal">
+            {{ content | safe }}
+        </div>
+        <div class="home-actions reveal">
+            <a class="btn btn-primary" href="/publications">Publications</a>
+            <a class="btn" href="/blog">Blog</a>
+            <a class="btn" href="/imgs/cv.pdf">CV <i class="bx bx-download" aria-hidden="true"></i></a>
+        </div>
+        <ul class="socials reveal" aria-label="Elsewhere">
+            {% for s in site.socials %}
+            <li><a href="{{ s.url }}" aria-label="{{ s.title }}" title="{{ s.title }}">{{ social_icon(s.icon) }}</a></li>
+            {% endfor %}
+        </ul>
+    </section>
+    {{ brand_panel('light') }}
+</div>
+{% endblock %}

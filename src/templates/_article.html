@@ -1,0 +1,27 @@
+{# Shared layout for long-form pages: sticky contents on the left, reading column, brand panel. #}
+{% extends "base.html" %}
+{% from "_macros.html" import brand_panel %}
+{% block body_class %}tone-light page-article{% endblock %}
+{% block main %}
+<div class="with-panel">
+    <div class="article-layout">
+        <aside class="toc" aria-label="Contents">
+            <details class="toc-box" open>
+                <summary class="toc-heading">Contents</summary>
+                {% block toc %}{% endblock %}
+            </details>
+        </aside>
+        <article class="article">
+            <header class="article-header">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <a href="/blog">Blog</a>{% if page.section %}<span aria-hidden="true">/</span><span>{{ page.section }}</span>{% endif %}
+                </nav>
+                <h1 class="article-title">{{ page.title }}</h1>
+                {% block article_meta %}{% endblock %}
+            </header>
+            {% block article %}{% endblock %}
+        </article>
+    </div>
+    {{ brand_panel('dark') }}
+</div>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "_article.html" %}
+{% block toc %}
+<ol class="toc-list toc-list--nested">
+    {% for s in brainteasers %}
+    <li>
+        <a href="#{{ s.id }}" class="toc-section">{{ s.title }}</a>
+        <ol>
+            {% for p in s.problems %}
+            <li><a href="#{{ p.id }}"><span class="toc-num">{{ p.number }}.</span> {{ p.title }}</a></li>
+            {% endfor %}
+        </ol>
+    </li>
+    {% endfor %}
+</ol>
+{% endblock %}
+{% block article_meta %}
+{% set solved = namespace(n=0) %}
+{% for s in brainteasers %}{% for p in s.problems if p.solution %}{% set solved.n = solved.n + 1 %}{% endfor %}{% endfor %}
+<div class="article-meta">
+    <span>{{ page.extra.count }} problems · {{ solved.n }} with solutions</span>
+    <button type="button" class="btn-text" data-toggle-solutions aria-pressed="false">Show all solutions</button>
+</div>
+{% endblock %}
+{% block article %}
+{% if content | trim %}<div class="prose">{{ content | safe }}</div>{% endif %}
+{% for s in brainteasers %}
+<section class="bt-section" aria-labelledby="{{ s.id }}">
+    <h2 id="{{ s.id }}" class="bt-section-title">{{ s.title }}</h2>
+    {% for p in s.problems %}
+    <article class="problem" id="{{ p.id }}">
+        <header class="problem-header">
+            <span class="problem-num" aria-hidden="true">{{ p.number }}</span>
+            <h3 class="problem-title">{{ p.title }}</h3>
+            <a class="anchor" href="#{{ p.id }}" aria-label="Link to this problem" title="Copy link"><i class="bx bx-link" aria-hidden="true"></i></a>
+        </header>
+        <div class="prose">{{ p.statement | safe }}</div>
+        {% if p.solution %}
+        <details class="solution">
+            <summary>Solution</summary>
+            <div class="prose">{{ p.solution | safe }}</div>
+        </details>
+        {% else %}
+        <p class="no-solution">No solution posted yet</p>
+        {% endif %}
+    </article>
+    {% endfor %}
+</section>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,21 @@
+# Site-wide settings used by every template.
+name: Artem Vysogorets
+url: https://artem.vysogorets.org
+analytics_id: G-S63F1NJWJN
+
+nav:
+  - {title: Home, url: /}
+  - {title: About me, url: /aboutme}
+  - {title: Publications, url: /publications}
+  - {title: CV, url: /imgs/cv.pdf}
+  - {title: Blog, url: /blog}
+
+socials:
+  - {title: GitHub, url: "https://www.github.com/avysogorets", icon: github}
+  - {title: LeetCode, url: "https://leetcode.com/avysogorets/", icon: leetcode}
+  - {title: LinkedIn, url: "https://www.linkedin.com/in/avysogorets", icon: linkedin}
+  - {title: Email, url: "mailto:arvysogorets@gmail.com", icon: email}
+
+# Order of the groups on /blog. A page shows up there when its front matter has
+# `section:` set to one of these names (and `order:` to sort within the group).
+blog_sections: [Mathematics, Algorithms, Preferans]

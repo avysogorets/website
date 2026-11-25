@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block body_class %}tone-paper page-about{% endblock %}
+{% block main %}
+<div class="about">
+    <figure class="about-photo">
+        <picture>
+            <img src="{{ page.photo }}" alt="{{ page.photo_alt }}" width="812" height="1160">
+        </picture>
+    </figure>
+    <div class="about-text">
+        <h1 class="page-title">{{ page.title }}</h1>
+        <div class="about-body">{{ content | safe }}</div>
+    </div>
+</div>
+{% endblock %}
