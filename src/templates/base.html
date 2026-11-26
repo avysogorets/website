@@ -22,8 +22,13 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap">
-    <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+    {# Fonts and icons load without blocking the first paint (text shows in a fallback font for a moment). #}
+    {% set fonts = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400" ~ ("&family=JetBrains+Mono:wght@400;500" if page.code else "") ~ "&display=swap" %}
+    {% set icons = "https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" %}
+    <link rel="preconnect" href="https://unpkg.com" crossorigin>
+    <link rel="stylesheet" href="{{ fonts }}" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="{{ icons }}" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="{{ fonts }}"><link rel="stylesheet" href="{{ icons }}"></noscript>
 
     {% if page.math %}
     <script>
@@ -32,7 +37,8 @@
             chtml: { scale: 0.95 },
         };
     </script>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
     {% endif %}
     {% if page.code %}
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
@@ -56,8 +62,8 @@
     <a class="skip-link" href="#page-content">Skip to content</a>
     <header class="site-header" id="site-header">
         <a href="/" class="logo" aria-label="{{ site.name }}, home">
-            <img src="/imgs/av/horz_ww_logo-nb.png" alt="" width="659" height="295">
-            <img src="/imgs/av/horz_ww_logo-hover.png" alt="" width="659" height="295" class="logo-hover">
+            <img src="/imgs/av/horz_ww_logo-nb.webp" alt="" width="180" height="81">
+            <img src="/imgs/av/horz_ww_logo-hover.webp" alt="" width="180" height="81" class="logo-hover">
         </a>
         {# not a <button>: the PreferAnswer app grabs every <button> on its page #}
         <div class="nav-toggle" role="button" tabindex="0" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">

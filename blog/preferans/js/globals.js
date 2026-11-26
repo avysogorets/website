@@ -77,7 +77,7 @@ export const preloadImages = async () => {
                     e.preventDefault();
                 });
                 const card_key = `${CARDS[card_id].suit}_${CARDS[card_id].kind}`;
-                img.src = IMG_PATH + `card_imgs_${key}/${card_key}.png`;
+                img.src = IMG_PATH + `card_imgs_${key}/${card_key}.webp`;
                 const imgLoadPromise = new Promise((imgResolve) => {
                     img.onload = imgResolve;
                 });
@@ -90,7 +90,7 @@ export const preloadImages = async () => {
             Object.keys(images["suits"]).forEach(key => {
                 const img = new Image();
                 const img_key = `${suit[0]}_${key}`
-                img.src = IMG_PATH + `card_utils/${img_key}.png`
+                img.src = IMG_PATH + `card_utils/${img_key}.webp`
                 const imgLoadPromise = new Promise((imgResolve) => {
                     img.onload = imgResolve;
                 });

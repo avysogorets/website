@@ -155,6 +155,17 @@ def asset_versions() -> dict:
     return {a: hashlib.md5((ROOT / a).read_bytes()).hexdigest()[:8] for a in ASSETS}
 
 
+def module_versions(url_dir: str) -> dict:
+    """Map every JS module under a site folder to a content-hashed URL. Used as an
+    import map, so browsers fetch fresh copies whenever a module changes."""
+    folder = ROOT / url_dir.strip("/")
+    out = {}
+    for f in sorted(folder.rglob("*.js")):
+        url = "/" + f.relative_to(ROOT).as_posix()
+        out[url] = f"{url}?v={hashlib.md5(f.read_bytes()).hexdigest()[:8]}"
+    return out
+
+
 def relativize(doc: str, out: str, dest: Path) -> str:
     """For --preview: make root-relative links work from file:// URLs."""
     depth = out.count("/")
@@ -210,7 +221,8 @@ def build(preview: bool) -> None:
     written = []
     for p in pages:
         layout = p.meta.get("layout", "page")
-        ctx = dict(site=site, page=p, content=p.body, blog=blog, brainteasers=brainteasers,
+        importmap = module_versions(p.meta["module_dir"]) if p.meta.get("module_dir") else {}
+        ctx = dict(site=site, page=p, content=p.body, blog=blog, brainteasers=brainteasers, importmap=importmap,
                    publications=publications, v=versions, year=date.today().year,
                    description=p.meta.get("description") or summarize(p.body))
         doc = env.get_template(f"{layout}.html").render(**ctx)

@@ -2,6 +2,9 @@
 {% extends "base.html" %}
 {% block body_class %}page-app{% endblock %}
 {% block head %}
+{% if importmap %}
+<script type="importmap">{{ {"imports": importmap} | tojson }}</script>
+{% endif %}
 {% for css in page.stylesheets or [] %}
 <link rel="stylesheet" href="{{ css }}">
 {% endfor %}
@@ -10,6 +13,6 @@
 {% block main %}{{ content | safe }}{% endblock %}
 {% block scripts %}
 {% for js in page.modules or [] %}
-<script type="module" src="{{ js }}"></script>
+<script type="module" src="{{ importmap.get(js, js) }}"></script>
 {% endfor %}
 {% endblock %}
