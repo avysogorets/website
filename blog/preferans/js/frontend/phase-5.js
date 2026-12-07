@@ -1,5 +1,5 @@
 import * as globals from '../globals.js'
-import { createButton } from './utils.js';
+import { createButton, fadeClearInsideElement, startNewGame } from './utils.js';
 
 
 export class Phase_5  {
@@ -54,15 +54,24 @@ export class Phase_5  {
             actualGrid.appendChild(res)
         }
         phase_middle.appendChild(actualGrid)
+        const replayButton = createButton()
+        replayButton.innerText = "REPLAY";
+        replayButton.title = 'Play the same deal again'
+        replayButton.clickLogic = () => this.replay();
         const newGameButton = createButton()
         newGameButton.innerText = "NEW GAME";
         newGameButton.clickLogic = () => this.dispatch();
         const buttonStrip = document.createElement('div')
+        buttonStrip.style.gridTemplateColumns = 'repeat(2, 1fr)'
         buttonStrip.style.marginTop = `${globals.CSS_VARIABLES["font-size"]}px`
         /*buttonStrip.style.marginTop = `${0.5*globals.CSS_VARIABLES["card-width"]}px`;*/
         buttonStrip.classList.add('button-strip')
+        buttonStrip.appendChild(replayButton);
         buttonStrip.appendChild(newGameButton);
         phase_middle.appendChild(buttonStrip);
+        const restartButton = document.getElementById('button-restart')
+        restartButton.clickLogic = () => this.replay();
+        restartButton.setBlock(false)
     };
 
     dispatch() {
@@ -71,7 +80,15 @@ export class Phase_5  {
             while (this.master_middle.firstChild) {
                 this.master_middle.removeChild(this.master_middle.firstChild);
             };
-            window.location.href = '/blog/preferans/solver.html';
+            startNewGame();
+        }
+    };
+
+    async replay() {
+        if (!this.dispatched) {
+            this.dispatched = true
+            await fadeClearInsideElement(this.master_middle)
+            this.dispatcher.replay()
         }
     };
 };

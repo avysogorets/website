@@ -42,8 +42,14 @@ class FrontendDispatcher {
         refreshLayout()
     };
 
-    restart() {
-        this.init()
+    // the same deal from its first move; the solved table is kept
+    async replay() {
+        await updateButtonsLock(globals.RESTART)
+        this.phases[3] = new Phase_4(this)
+        this.phases[4] = new Phase_5(this)
+        this.phase_id = 3;
+        await this.phases[3].init()
+        refreshLayout()
     };
 };
 

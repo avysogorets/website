@@ -1,4 +1,4 @@
-import { createButton } from "./frontend/utils.js";
+import { createButton, createIconButton, startNewGame } from "./frontend/utils.js";
 import * as globals from "./globals.js";
 
 
@@ -10,9 +10,28 @@ function loadContent() {
     });
 }
 
+// same size as the icons that createIconButton makes
+const ICON_STYLE = "style='font-size: calc(1.3*var(--button-font-size))'"
+const ABOUT_ICON = `<i class='bx bx-help-circle' aria-hidden='true' ${ICON_STYLE}></i>`
+const CLOSE_ICON = `<i class='bx bx-x' aria-hidden='true' ${ICON_STYLE}></i>`
+
+// The tab under the site header: start the game over, new game, and About.
+// The play phase wires the start-over button; it stays disabled outside a game.
 export function createAbout() {
     return new Promise(async (resolve) => {
         const containerElement = document.getElementById('about-container');
+        const toolsElement = document.createElement('div')
+        toolsElement.classList.add('about-tools')
+        const restartButton = createIconButton('bx-revision', 'Start the game over')
+        restartButton.id = 'button-restart'
+        restartButton.setBlock(true)
+        const newGameButton = createIconButton('bx-plus', 'New game')
+        newGameButton.id = 'button-new-game'
+        newGameButton.clickLogic = () => {
+            startNewGame()
+            return Promise.resolve()
+        }
+        const gameButtons = [restartButton, newGameButton]
         const contentElement = document.createElement('div')
         const buttonText = document.createElement('span')
         contentElement.classList.add('about-content')
@@ -20,13 +39,14 @@ export function createAbout() {
         creditElement.innerHTML = '<div class="credit">Developed and designed by Artem Vysogorets, 2024.</div>'
         const aboutButton = createButton()
         aboutButton.classList.add('about-button')
+        aboutButton.title = 'About PreferAnswer'
+        aboutButton.setAttribute('aria-label', 'About PreferAnswer')
         aboutButton.appendChild(buttonText)
         const fadeDuration = (1000*globals.CSS_VARIABLES["transition-time"] + 300) / 2;
         buttonText.style.transition = `opacity ${fadeDuration}ms ease`;
-        buttonText.innerHTML = 'ABOUT'
+        buttonText.innerHTML = ABOUT_ICON
         contentElement.innerHTML = await (async () => loadContent())()
         contentElement.appendChild(creditElement)
-        console.log(contentElement.childNodes)
         aboutButton.clickLogic = () => {
             return new Promise((resolve) => {
                 const main = document.getElementById('main');
@@ -36,7 +56,11 @@ export function createAbout() {
                     contentElement.classList.toggle('open')
                     buttonText.style.opacity = 0;
                     setTimeout(() => {
-                        buttonText.innerHTML = "ABOUT"
+                        buttonText.innerHTML = ABOUT_ICON
+                        aboutButton.title = 'About PreferAnswer'
+                        for (const button of gameButtons) {
+                            button.style.display = ''
+                        }
                         buttonText.style.opacity = 1;
                     }, fadeDuration)
                     setTimeout(() => {
@@ -52,9 +76,12 @@ export function createAbout() {
                 }
                 else {
                     buttonText.style.opacity = 0;
+                    for (const button of gameButtons) {
+                        button.style.display = 'none'
+                    }
                     setTimeout(() => {
-                        let size = 1.25*globals.CSS_VARIABLES["info-font-size"]
-                        buttonText.innerHTML = `<i class='bx bx-x', style='font-size:${size}px'></i>`
+                        buttonText.innerHTML = CLOSE_ICON
+                        aboutButton.title = 'Close'
                         buttonText.style.opacity = 1;
                     }, fadeDuration)
                     main.classList.toggle('blurred')
@@ -70,7 +97,10 @@ export function createAbout() {
                 };
             });
         }
-        containerElement.appendChild(aboutButton)
+        toolsElement.appendChild(restartButton)
+        toolsElement.appendChild(newGameButton)
+        toolsElement.appendChild(aboutButton)
+        containerElement.appendChild(toolsElement)
         containerElement.appendChild(contentElement)
         resolve()
     })

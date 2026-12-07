@@ -3,9 +3,10 @@ import { assert, settle_trick, mod } from '../backend/utils.js'
 import { IMAGES } from './frontend.js'
 import { calculateSteps,
     highlightElement,
-    deHighlightElement, 
+    deHighlightElement,
     fadeClearInsideElement,
-    createButton} from './utils.js';
+    createButton,
+    createIconButton} from './utils.js';
 
 
 export class Phase_4  {
@@ -50,11 +51,19 @@ export class Phase_4  {
             }
             const buttonStrip = document.createElement("div");
             buttonStrip.className = 'button-strip';
-            buttonStrip.style.gridTemplateColumns = 'repeat(3, 1fr)'
+            buttonStrip.style.gridTemplateColumns = 'repeat(3, minmax(calc(3*var(--button-font-size)), 1fr))'
             buttonStrip.style.marginTop = 'auto'
             this.phase_middle.appendChild(buttonStrip);
-            this.undoButton = createButton()
-            this.undoButton.innerHTML = 'UNDO';
+            // the start-over button lives in the tab under the site header (about.js)
+            this.restartButton = document.getElementById('button-restart')
+            this.restartButton.clickLogic = async () => {
+                assert(this.game_idx > 0);
+                this.game_idx = 0;
+                await Promise.all([this.undoTransitionLogic(), this.placeTransitionLogic()])
+                return this.drawGame()
+            }
+            this.restartButton.setBlock(true)
+            this.undoButton = createIconButton('bx-undo', 'Undo')
             this.undoButton.clickLogic = () => {
                 assert(this.game_idx > 0);
                 this.game_idx -= 1;
@@ -68,6 +77,7 @@ export class Phase_4  {
             buttonStrip.appendChild(this.undoButton);
             this.okButton = createButton()
             this.okButton.innerHTML = 'OK';
+            this.okButton.title = 'Collect the trick'
             this.okButton.clickLogic = async () => {
                 const game = this.games[this.game_idx]["game"]
                 assert(game.hands[globals.TRICK].cards.length == 3)
@@ -79,7 +89,7 @@ export class Phase_4  {
             }
             this.okButton.setBlock(true)
             buttonStrip.appendChild(this.okButton)
-            this.redoButton = createButton()
+            this.redoButton = createIconButton('bx-redo', 'Redo')
             this.redoButton.clickLogic = () => {
                 assert(this.game_idx < this.games.length-1);
                 const promises = []
@@ -93,7 +103,6 @@ export class Phase_4  {
                 return Promise.all(promises)
             }
             this.redoButton.setBlock(true)
-            this.redoButton.innerText = 'REDO';
             buttonStrip.appendChild(this.redoButton);
             for (const player_name of globals.PLAYER_NAMES) {
                 const infoName = document.getElementById(`info-${player_name}`);
@@ -108,6 +117,8 @@ export class Phase_4  {
             const infoHeight = southInfo.offsetHeight;
             southInfo.parentElement.style.marginTop = `-${infoHeight}px`
             this.phase_middle.style.paddingBottom = `${infoHeight}px`
+            // on a replay the cards of the finished game fly back from the trick piles
+            await this.undoTransitionLogic()
             await this.drawGame()
             resolve()
         })
@@ -240,6 +251,9 @@ export class Phase_4  {
             }
             info_curr.innerText = `${currents[i]}`;
             info_proj.innerText = proj;
+            const player = player_name.charAt(0) + player_name.slice(1).toLowerCase()
+            info_curr.title = `${player} has taken ${pluralTricks(currents[i])}`
+            info_proj.title = `With optimal play, ${player} ends with ${pluralTricks(currents[i]+projects[i])}`
             if (to_blink) {
                 info_proj.classList.add('blink');
                 setTimeout(() => {
@@ -386,6 +400,9 @@ export class Phase_4  {
     returnTransition(cardElement, handElement) {
         return new Promise((resolve) => {
             const card = globals.CARDS[parseInt(cardElement.id)]
+            // a card from a collected trick is hidden in its pile
+            cardElement.style.display = 'block'
+            cardElement.style.opacity = 1;
             const handRect = handElement.getBoundingClientRect();
             const cardRect = cardElement.getBoundingClientRect();
             const deltaX = handRect.left - cardRect.left + globals.CSS_VARIABLES["border-width"];
@@ -538,6 +555,7 @@ export class Phase_4  {
                 const cardElement = document.getElementById(card_id);
                 cardElement.removeChild(cardElement.firstChild);
                 cardElement.appendChild(IMAGES["normal"][card_id])
+                cardElement.removeAttribute('title')
                 cardElement.setLock(true)
             };
         };
@@ -573,10 +591,12 @@ export class Phase_4  {
                             if (this.optimalMove(card_id, turn_id)) {
                                 cardElement.removeChild(cardElement.firstChild);
                                 cardElement.appendChild(IMAGES["optimal"][card_id])
+                                cardElement.title = 'Optimal move'
                             }
                             else {
                                 cardElement.removeChild(cardElement.firstChild);
                                 cardElement.appendChild(IMAGES["normal"][card_id])
+                                cardElement.removeAttribute('title')
                             }
                             cardElement.setLock(false)
                             cardElement.clickLogic = async (targetElement=NaN) => {
@@ -586,6 +606,7 @@ export class Phase_4  {
                         else {
                             cardElement.removeChild(cardElement.firstChild);
                             cardElement.appendChild(IMAGES["normal"][card_id])
+                            cardElement.removeAttribute('title')
                             cardElement.setLock(true)
                             /*cardElement.clickLogic = () => {
                                 return Promise.resolve()
@@ -599,13 +620,16 @@ export class Phase_4  {
                 const cardElement = document.getElementById(card_id);
                 cardElement.removeChild(cardElement.firstChild);
                 cardElement.appendChild(IMAGES["normal"][card_id])
+                cardElement.removeAttribute('title')
             };
             this.updateMessages();
             if (this.game_idx > 0) {
                 this.undoButton.setBlock(false)
+                this.restartButton.setBlock(false)
             }
             else {
                 this.undoButton.setBlock(true)
+                this.restartButton.setBlock(true)
             };
             if (this.game_idx < this.games.length-1) {
                 this.redoButton.setBlock(false)
@@ -629,3 +653,8 @@ export class Phase_4  {
         })
     };
 };
+
+
+function pluralTricks(n) {
+    return `${n} trick${n == 1 ? '' : 's'}`
+}

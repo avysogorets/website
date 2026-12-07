@@ -168,6 +168,18 @@ export function createButton(isDraggable=false) {
     return buttonElement
 }
 
+export function createIconButton(icon, label) {
+    const buttonElement = createButton()
+    buttonElement.title = label
+    buttonElement.setAttribute('aria-label', label)
+    buttonElement.innerHTML = `<i class='bx ${icon}' aria-hidden='true' style='font-size: calc(1.3*var(--button-font-size))'></i>`
+    return buttonElement
+}
+
+export function startNewGame() {
+    window.location.href = '/blog/preferans/solver.html';
+}
+
 export class MouseEventHandler {
     constructor(dispatcher) {
         this.eventElement = null;

@@ -13,23 +13,28 @@
     transition: background-color var(--transition-time) ease-in;
 }
 
-.about-button {
-    width: calc(4*var(--info-font-size));
-    height: calc(1.5*var(--info-font-size));
+/* a tab hanging from the site header, its right edge in line with the menu */
+.about-tools {
+    align-self: flex-end;
+    margin-right: clamp(16px, 4vw, 48px);
     margin-bottom: 5px;
+    height: calc(1.5*var(--info-font-size));
+    display: flex;
     position: relative;
-    background-color: white;
-    color: black;
-    align-items: center;
-    justify-content: center;
-    font-size: var(--info-font-size);
     z-index: 5000;
+    overflow: hidden;
+    background-color: white;
     border-bottom: var(--border-width) solid black;
     border-left: var(--border-width) solid black;
     border-right: var(--border-width) solid black;
     border-bottom-left-radius: calc(var(--card-height) / 10);
     border-bottom-right-radius: calc(var(--card-height) / 10);
-    cursor: pointer;
+}
+
+.about-tools button {
+    width: calc(1.75*var(--info-font-size));
+    height: 100%;
+    padding: 0;
 }
 
 .about-content {
