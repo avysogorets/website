@@ -4,7 +4,8 @@ import * as globals from "./globals.js";
 
 function loadContent() {
     return new Promise((resolve) => {
-        fetch('/blog/preferans/about.html')
+        // revalidate with the server so an edited About text shows up at once
+        fetch('/blog/preferans/about.html', { cache: 'no-cache' })
             .then(response => {return response.text()})
             .then(data => {resolve(data)})
     });
