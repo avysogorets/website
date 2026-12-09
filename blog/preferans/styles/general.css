@@ -298,6 +298,38 @@
     border-radius: calc(var(--card-height)/20);
 }
 
+/* optimal cards get a light tint and a thin rim in the site's violet-to-blue (markOptimal in phase-4.js) */
+.card::before,
+.card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--transition-time);
+}
+
+/* the rim: the gradient shows only in the border, the mask cuts out the inside */
+.card::before {
+    border: 2px solid transparent;
+    background: linear-gradient(45deg, violet, rgb(93, 184, 249)) border-box;
+    -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+}
+
+/* the tint: multiply keeps the ink of the card as dark as it is */
+.card::after {
+    background: linear-gradient(45deg, rgba(238, 130, 238, 0.15), rgba(93, 184, 249, 0.15));
+    mix-blend-mode: multiply;
+}
+
+.card.optimal::before,
+.card.optimal::after {
+    opacity: 1;
+}
+
 .card img {
     max-width: 101%;
     max-height: 101%;

@@ -67,8 +67,7 @@ export const preloadImages = async () => {
     return new Promise((resolve) => {
         const images = {
             "disabled": [],
-            "normal": [],
-            "optimal": []}
+            "normal": []}
         const imageLoadPromises = [];
         Object.keys(images).forEach(key => {
             Object.keys(CARDS).forEach(card_id => {

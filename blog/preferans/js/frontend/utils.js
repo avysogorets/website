@@ -18,7 +18,7 @@ export function drawCard(card_id, layout) {
     };
     if (cardElement.parentElement.classList.contains("hand-vert")) {
         let idx = NaN;
-        if (card.card_idx) {
+        if (card.card_idx !== undefined) {
             idx = card.card_idx;
         }
         else {
@@ -28,7 +28,7 @@ export function drawCard(card_id, layout) {
     };
     if (cardElement.parentElement.classList.contains("hand-horz")) {
         let idx = NaN;
-        if (card.card_idx) {
+        if (card.card_idx !== undefined) {
             idx = card.card_idx;
         }
         else {

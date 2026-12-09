@@ -555,7 +555,7 @@ export class Phase_4  {
                 const cardElement = document.getElementById(card_id);
                 cardElement.removeChild(cardElement.firstChild);
                 cardElement.appendChild(IMAGES["normal"][card_id])
-                cardElement.removeAttribute('title')
+                markOptimal(cardElement, false)
                 cardElement.setLock(true)
             };
         };
@@ -588,16 +588,9 @@ export class Phase_4  {
                         const card_id = 8*parseInt(card.suit) + parseInt(card.kind)
                         const cardElement = document.getElementById(card_id);
                         if (options.includes(card) && i == turn_id) {
-                            if (this.optimalMove(card_id, turn_id)) {
-                                cardElement.removeChild(cardElement.firstChild);
-                                cardElement.appendChild(IMAGES["optimal"][card_id])
-                                cardElement.title = 'Optimal move'
-                            }
-                            else {
-                                cardElement.removeChild(cardElement.firstChild);
-                                cardElement.appendChild(IMAGES["normal"][card_id])
-                                cardElement.removeAttribute('title')
-                            }
+                            cardElement.removeChild(cardElement.firstChild);
+                            cardElement.appendChild(IMAGES["normal"][card_id])
+                            markOptimal(cardElement, this.optimalMove(card_id, turn_id))
                             cardElement.setLock(false)
                             cardElement.clickLogic = async (targetElement=NaN) => {
                                 return this.cardClickLogic(cardElement, targetElement)
@@ -606,7 +599,7 @@ export class Phase_4  {
                         else {
                             cardElement.removeChild(cardElement.firstChild);
                             cardElement.appendChild(IMAGES["normal"][card_id])
-                            cardElement.removeAttribute('title')
+                            markOptimal(cardElement, false)
                             cardElement.setLock(true)
                             /*cardElement.clickLogic = () => {
                                 return Promise.resolve()
@@ -620,7 +613,7 @@ export class Phase_4  {
                 const cardElement = document.getElementById(card_id);
                 cardElement.removeChild(cardElement.firstChild);
                 cardElement.appendChild(IMAGES["normal"][card_id])
-                cardElement.removeAttribute('title')
+                markOptimal(cardElement, false)
             };
             this.updateMessages();
             if (this.game_idx > 0) {
@@ -657,4 +650,15 @@ export class Phase_4  {
 
 function pluralTricks(n) {
     return `${n} trick${n == 1 ? '' : 's'}`
+}
+
+// optimal cards get a light tint and a rim (.card.optimal in general.css) and a tooltip
+function markOptimal(cardElement, optimal) {
+    cardElement.classList.toggle('optimal', optimal)
+    if (optimal) {
+        cardElement.title = 'Optimal move'
+    }
+    else {
+        cardElement.removeAttribute('title')
+    }
 }
