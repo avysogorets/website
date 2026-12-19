@@ -78,18 +78,6 @@
         });
     });
 
-    // ---- show / hide every solution at once
-    const allBtn = document.querySelector('[data-toggle-solutions]');
-    if (allBtn) {
-        const all = () => [...document.querySelectorAll('details.solution')];
-        allBtn.addEventListener('click', () => {
-            const open = allBtn.getAttribute('aria-pressed') !== 'true';
-            all().forEach((d) => (d.open = open));
-            allBtn.setAttribute('aria-pressed', String(open));
-            allBtn.textContent = open ? 'Hide all solutions' : 'Show all solutions';
-        });
-    }
-
     // ---- step-by-step quizzes inside solutions. A button either replaces its question with the
     // next one (data-next) or ends the quiz, revealing an optional reply (data-show) and the explanation.
     document.querySelectorAll('.quiz').forEach((quiz) => {
