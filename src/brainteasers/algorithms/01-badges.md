@@ -1,5 +1,6 @@
 ---
 title: Identify the hiding employee
+solve: head
 ---
 
 Each employee of a large corporation has a badge with a unique integer ID number. Every time an employee enters or leaves the office building, they scan their badge at the gates, which gets registered in the daily logs. One day, exactly one employee stayed in the office overnight. Given the logs for that day, write an algorithm that finds the ID number of that employee in \(O(N)\) time and \(O(1)\) extra space where \(N\) is the total number of employees.

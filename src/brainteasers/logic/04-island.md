@@ -1,5 +1,6 @@
 ---
 title: A hundred islanders with blue eyes
+solve: head
 ---
 
 All 100 people inhabiting one remote island have blue eyes, but none of them knows their own eye color. There are no mirrors on the island, and the inhabitants have no means of learning about their eye color except by using logic. Every evening, all 100 people come together for a daily gathering where everyone can see everyone else but no communication is allowed. The tradition dictates that once a person learns his eye color, he must leave the island right after the gathering on the same day. No one had left the island for decades until a foreigner visited the island, sneaked into the daily gathering, said: "At least one of you has blue eyes" and left the island immediately. What will happen to the population of the island?

@@ -1,5 +1,6 @@
 ---
 title: Color changes
+solve: paper
 ---
 
 There are \(m\) red and \(n\) blue balls in a jar, and you take them out one by one. A color change occurs whenever two consecutive draws have different colors. Find the expected number of color changes as you draw all balls from the jar.

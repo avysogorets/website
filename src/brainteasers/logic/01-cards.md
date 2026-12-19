@@ -1,5 +1,6 @@
 ---
 title: A deck of cards in a dark room
+solve: head
 ---
 
 You are given a deck of \(N\) cards with exactly \(k\) cards face-down and the rest face-up. The value of \(k\) is known. You are in a completely dark room and there is no way to tell the orientation of any card in the deck. Split the deck into two (not necessarily equal) piles so that both piles have the same number of face-down cards.

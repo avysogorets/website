@@ -1,5 +1,6 @@
 ---
 title: Lions and a sheep
+solve: head
 ---
 
 There are \(N\) lions and one sheep. Once a lion eats a sheep, it turns into one itself. No lion will eat a sheep if it thinks it will later be eaten by another lion. At all times, all lions know exactly how many other lions are remaining. Will the [original] sheep survive?

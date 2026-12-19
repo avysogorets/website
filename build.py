@@ -131,6 +131,7 @@ def load_brainteasers() -> list[dict]:
             parts = re.split(r"^##\s*Solution\s*$", raw, maxsplit=1, flags=re.M)
             problems.append({
                 "id": pid, "number": n, "title": meta["title"],
+                "solve": meta.get("solve"),
                 "statement": body_html(f, parts[0]),
                 "solution": body_html(f, parts[1]) if len(parts) > 1 and parts[1].strip() else None,
                 "source": f.relative_to(ROOT).as_posix(),

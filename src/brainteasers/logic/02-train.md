@@ -1,5 +1,6 @@
 ---
 title: Number of cars in a circular train
+solve: head
 ---
 
 You enter one of the cars of a circular train (the first car is chained up with the last car; the number of cars is finite). Each car is equipped with a light switch and a corresponding light bulb. You are allowed to move between cars and interact with the switches, which are initially in arbitrary positions. Develop an algorithm that correctly identifies the total number of cars in the train in finite time.

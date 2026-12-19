@@ -1,5 +1,6 @@
 ---
 title: A sum of normals
+solve: head
 ---
 
 Let \(X_1, X_2\sim\mathcal{N}(0,1)\) be independent normal variables, and let \(S=X_1+X_2.\) Assume we observe \(s = x_1+x_2 = 1.\) What can you say about the values \(x_1\) and \(x_2\)?

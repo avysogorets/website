@@ -1,5 +1,6 @@
 ---
 title: The round lake redemption
+solve: head
 ---
 
 A prisoner is swimming in a perfectly round lake of radius \(R\) and is trying to escape into the woods. However, a guard on the shore has spotted the prisoner. The guard runs 4 times faster than the prisoner swims. The guard cannot swim and must stay on the shore. Will the prisoner be able to escape into the woods?

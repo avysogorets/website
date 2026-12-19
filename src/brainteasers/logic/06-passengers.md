@@ -1,5 +1,6 @@
 ---
 title: A hundred passengers
+solve: head
 ---
 
 A hundred passengers are boarding a fully-booked flight. The first passenger to board the plane chooses a seat at random; each subsequent passenger takes his assigned seat if it's available and a random free seat otherwise. What is the probability that the last passenger will get his assigned seat?
