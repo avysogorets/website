@@ -528,6 +528,11 @@ mjx-container { outline: none; }
     padding: 4px 8px; border-radius: 6px; white-space: nowrap;
     font-size: 12px; font-weight: 600; color: var(--white); background: var(--ink-900);
 }
+.solve-legend { display: inline-flex; gap: 14px; }
+.solve-legend > span { display: inline-flex; align-items: center; gap: 4px; }
+.solve-legend .bx { font-size: 16px; color: var(--ink-300); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.solve-mark { margin-left: auto; flex-shrink: 0; display: grid; place-items: center; width: 30px; height: 30px; font-size: 20px; color: var(--ink-300); }
 .no-solution {
     display: inline-flex; align-items: center; gap: 8px; margin-top: 16px;
     font-size: 13px; font-weight: 600; color: var(--ink-300);
@@ -559,8 +564,29 @@ mjx-container { outline: none; }
     .loader .inner { animation-iteration-count: infinite !important; animation-duration: 1s !important; }
 }
 
+/* yes/no quiz inside a solution */
+.quiz-q { font-weight: 600; }
+.quiz-choices { display: flex; gap: 8px; margin-left: auto; }
+.quiz-step:not([hidden]):has(.quiz-choices) { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.quiz-step .quiz-q { margin: 0; }
+.quiz-choices button {
+    font: 600 14.5px var(--font-sans); color: var(--ink-700); cursor: pointer;
+    padding: 6px 18px; border-radius: 999px; background: #f4f4f6; border: 1px solid #e9e9ee;
+    transition: background .15s, border-color .15s, color .15s;
+}
+.quiz-choices button:hover { background: #eeeef3; border-color: #dcdce6; }
+.quiz-choices button[aria-pressed="true"] { background: var(--ink-900); border-color: var(--ink-900); color: var(--white); }
+.quiz [hidden] { display: none; }
+.quiz-branch { margin-top: 1em; }
+.prose .quiz-more > :not(summary) { margin-top: 1em; padding: 0; }
+.prose .quiz-more > ul { padding-left: 1.4em; list-style: disc; }
+.prose .quiz-more > ul > li + li { margin-top: .5em; }
+.prose .quiz-more > p::before { display: none; }
+@media (prefers-reduced-motion: no-preference) { .quiz-step:not([hidden]) { animation: fade-down .25s ease both; } }
+
 @media print {
     .site-header, .site-footer, .toc, .brand-panel, .anchor, .article-meta button { display: none !important; }
     .article-layout { display: block; padding: 0; }
     details > :not(summary) { display: block !important; }
+    .quiz [hidden] { display: block !important; }
 }

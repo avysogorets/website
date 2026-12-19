@@ -1,5 +1,6 @@
 ---
 title: A hundred prisoners
+solve: head
 ---
 
 There are a hundred prisoners with unique identifiers from \(1\) to \(100\) in one room. A second room has \(100\) identical boxes, each with a unique identifier from \(1\) to \(100\) hidden inside. One by one, the prisoners enter the second room and may check up to \(50\) boxes to find their identifier. If all prisoners succeed, they are set free; otherwise, they all die. Suggest a strategy that will maximize the odds of survival.

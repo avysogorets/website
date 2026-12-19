@@ -18,7 +18,7 @@
 {% for s in brainteasers %}{% for p in s.problems if p.solution %}{% set solved.n = solved.n + 1 %}{% endfor %}{% endfor %}
 <div class="article-meta">
     <span>{{ page.extra.count }} problems · {{ solved.n }} with solutions</span>
-    <button type="button" class="btn-text" data-toggle-solutions aria-pressed="false">Show all solutions</button>
+    <span class="solve-legend"><span><i class="bx bx-bulb" aria-hidden="true"></i>in your head</span><span><i class="bx bx-pencil" aria-hidden="true"></i>pen &amp; paper</span></span>
 </div>
 {% endblock %}
 {% block article %}
@@ -32,6 +32,8 @@
             <span class="problem-num" aria-hidden="true">{{ p.number }}</span>
             <h3 class="problem-title">{{ p.title }}</h3>
             <a class="anchor" href="#{{ p.id }}" aria-label="Link to this problem" title="Copy link"><i class="bx bx-link" aria-hidden="true"></i></a>
+            {% if p.solve == "head" %}<span class="solve-mark" title="Solvable in your head"><i class="bx bx-bulb" aria-hidden="true"></i><span class="sr-only">Solvable in your head</span></span>
+            {% elif p.solve == "paper" %}<span class="solve-mark" title="Pen &amp; paper"><i class="bx bx-pencil" aria-hidden="true"></i><span class="sr-only">Pen and paper</span></span>{% endif %}
         </header>
         <div class="prose">{{ p.statement | safe }}</div>
         {% if p.solution %}

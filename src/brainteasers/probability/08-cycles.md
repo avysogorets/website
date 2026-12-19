@@ -1,5 +1,6 @@
 ---
 title: Large-cycle permutations
+solve: paper
 ---
 
 Find the number of permutations in \(S_n\) that have a cycle of length larger than \(n/2\). What's the probability that a random permutation in \(S_n\) has such a cycle as \(n\rightarrow\infty\)?

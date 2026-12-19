@@ -78,17 +78,38 @@
         });
     });
 
-    // ---- show / hide every solution at once
-    const allBtn = document.querySelector('[data-toggle-solutions]');
-    if (allBtn) {
-        const all = () => [...document.querySelectorAll('details.solution')];
-        allBtn.addEventListener('click', () => {
-            const open = allBtn.getAttribute('aria-pressed') !== 'true';
-            all().forEach((d) => (d.open = open));
-            allBtn.setAttribute('aria-pressed', String(open));
-            allBtn.textContent = open ? 'Hide all solutions' : 'Show all solutions';
-        });
-    }
+    // ---- step-by-step quizzes inside solutions. A button either replaces its question with the
+    // next one (data-next) or ends the quiz, revealing an optional reply (data-show) and the explanation.
+    document.querySelectorAll('.quiz').forEach((quiz) => {
+        const steps = [...quiz.querySelectorAll('[data-step]')];
+        const more = quiz.querySelector('.quiz-more');
+        const buttons = [...quiz.querySelectorAll('.quiz-choices button')];
+        const step = (id) => steps.find((s) => s.dataset.step === id);
+        const hideEnd = () => {
+            steps.filter((s) => !s.querySelector('.quiz-choices')).forEach((s) => (s.hidden = true));
+            if (more) { more.hidden = true; more.open = false; }
+        };
+        const reset = () => {
+            steps.forEach((s, i) => (s.hidden = i > 0));
+            buttons.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+            hideEnd();
+        };
+        reset();
+        // closing the solution starts the quiz over
+        quiz.closest('details.solution')?.addEventListener('toggle', (e) => { if (!e.target.open) reset(); });
+        buttons.forEach((b) => b.addEventListener('click', () => {
+            const here = b.closest('[data-step]');
+            hideEnd();
+            here.querySelectorAll('.quiz-choices button').forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+            if (b.dataset.next) {
+                here.hidden = true;
+                step(b.dataset.next).hidden = false;
+            } else {
+                if (b.dataset.show) step(b.dataset.show).hidden = false;
+                if (more) more.hidden = false;
+            }
+        }));
+    });
 
     // ---- printing: expand everything
     window.addEventListener('beforeprint', () => document.querySelectorAll('details').forEach((d) => {

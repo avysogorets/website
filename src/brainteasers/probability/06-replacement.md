@@ -1,5 +1,6 @@
 ---
 title: Sampling with replacement
+solve: head
 ---
 
 There are \(N\) distinct objects that you sample \(k\) times with replacement. Let \(X\) be the number of distinct objects in your sample. Find \(\mathbb{E}X.\)

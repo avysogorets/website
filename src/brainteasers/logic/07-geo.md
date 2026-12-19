@@ -1,5 +1,6 @@
 ---
 title: Special locations on Earth
+solve: head
 ---
 
 Assume that the Earth is a perfect sphere. Starting in a certain location, you move 10 miles due North, 10 miles due East, and 10 miles due South, which brings you back to the original point. Describe the collection of *all* such locations that you could start at.

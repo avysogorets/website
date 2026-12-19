@@ -1,5 +1,6 @@
 ---
 title: Find the average salary
+solve: head
 ---
 
 You and the other members of your team decide to figure out the average salary within your team. Suggest a procedure that does not involve any external or non-verbal means of communication (i.e., no computers, notes, etc.) that will let you collectively figure out the average salary while also not revealing anyone's salary to anyone else.

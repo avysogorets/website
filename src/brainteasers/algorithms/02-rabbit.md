@@ -1,5 +1,6 @@
 ---
 title: Catch the rabbit
+solve: head
 ---
 
 A rabbit is initially sitting at some unknown integer \(a.\) Then, it starts jumping with a fixed step size \(s\) in a fixed direction. After each jump, you are allowed to pick one integer location and check if the rabbit is currently there. Suggest an algorithm that is guaranteed to catch the rabbit in finite time.
