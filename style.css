@@ -516,7 +516,7 @@ mjx-container { outline: none; }
 }
 .problem-title { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; color: var(--ink-900); }
 .anchor {
-    display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px;
+    display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; margin-left: auto; flex-shrink: 0;
     color: var(--ink-300); font-size: 18px; text-decoration: none;
     opacity: 0; transition: opacity .15s, color .15s, background .15s;
 }
@@ -532,7 +532,7 @@ mjx-container { outline: none; }
 .solve-legend > span { display: inline-flex; align-items: center; gap: 4px; }
 .solve-legend .bx { font-size: 16px; color: var(--ink-300); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.solve-mark { margin-left: auto; flex-shrink: 0; display: grid; place-items: center; width: 30px; height: 30px; font-size: 20px; color: var(--ink-300); }
+.solve-mark { flex-shrink: 0; display: grid; place-items: center; width: 30px; height: 30px; font-size: 20px; color: var(--ink-300); }
 .no-solution {
     display: inline-flex; align-items: center; gap: 8px; margin-top: 16px;
     font-size: 13px; font-weight: 600; color: var(--ink-300);
@@ -566,8 +566,7 @@ mjx-container { outline: none; }
 
 /* yes/no quiz inside a solution */
 .quiz-q { font-weight: 600; }
-.quiz-choices { display: flex; gap: 8px; margin-left: auto; }
-.quiz-step:not([hidden]):has(.quiz-choices) { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.quiz-choices { display: flex; gap: 8px; margin-top: 10px; }
 .quiz-step .quiz-q { margin: 0; }
 .quiz-choices button {
     font: 600 14.5px var(--font-sans); color: var(--ink-700); cursor: pointer;
