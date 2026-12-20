@@ -29,7 +29,7 @@ That's a reasonable answer. But also note that with probability \(\tfrac{5}{6}\)
 </div>
 
 <div class="quiz-step quiz-branch" data-step="literal" markdown="1">
-Well, technically this is right: it's the expected value of the price per vape. But suppose rolling a 6 got you a million free vapes instead of one. The same formula would still put the average price above \(\tfrac{5}{6}\cdot 30 = \$25,\) even though nearly every vape you'd ever own came practically free.
+That's the per-vape price on the receipt, averaged over purchases. But suppose rolling a 6 got you a million free vapes instead of one. The same formula would still put the average price above \(\tfrac{5}{6}\cdot 30 = \$25,\) even though nearly every vape you'd ever own came practically free.
 </div>
 
 <div class="quiz-step quiz-branch" data-step="neither" markdown="1">
