@@ -105,6 +105,7 @@
             <li><a href="#cycles"><span class="toc-num">8.</span> Large-cycle permutations</a></li>
             <li><a href="#prisoners"><span class="toc-num">9.</span> A hundred prisoners</a></li>
             <li><a href="#vapes"><span class="toc-num">10.</span> Buy two, maybe get one free</a></li>
+            <li><a href="#two-cards"><span class="toc-num">11.</span> Guess the larger number</a></li>
         </ol>
     </li>
 </ol>
@@ -116,7 +117,7 @@
                     <a href="/blog">Blog</a><span aria-hidden="true">/</span><span>Mathematics</span>                </nav>
                 <h1 class="article-title">Brainteasers</h1>
 <div class="article-meta">
-    <span>22 problems · 17 with solutions</span>
+    <span>23 problems · 18 with solutions</span>
     <span class="solve-legend"><span><i class="bx bx-bulb" aria-hidden="true"></i>in your head</span><span><i class="bx bx-pencil" aria-hidden="true"></i>pen &amp; paper</span></span>
 </div>
             </header>
@@ -436,6 +437,19 @@
 <p>An unequivocal way to ask the question is how many vapes, on average, a dollar buys you. You get \(X\) vapes for $60, so that's \(\mathbb{E}[X/60],\) and since \(X/60\) is linear in \(X,\) the expectation moves inside the ratio: \(\mathbb{E}[X/60] = \mathbb{E}X/60,\) no matter which order you go in. <span class="qed" aria-label="End of proof"></span></p>
 </details>
 </div></div>
+        </details>
+    </article>
+    <article class="problem" id="two-cards">
+        <header class="problem-header">
+            <span class="problem-num" aria-hidden="true">11</span>
+            <h3 class="problem-title">Guess the larger number</h3>
+            <a class="anchor" href="#two-cards" aria-label="Link to this problem" title="Copy link"><i class="bx bx-link" aria-hidden="true"></i></a>
+<span class="solve-mark" title="Solvable in your head"><i class="bx bx-bulb" aria-hidden="true"></i><span class="sr-only">Solvable in your head</span></span>
+        </header>
+        <div class="prose"><p>Each of two face-down cards has a different number on it. You reveal one at random. Can you then guess whether it is the larger of the two with probability greater than \(\tfrac{1}{2},\) whatever the numbers are?</p></div>
+        <details class="solution">
+            <summary>Solution</summary>
+            <div class="prose"><p>Draw a threshold \(T\) in advance from any distribution with positive density on the whole real line, and guess "larger" if the number you see exceeds \(T.\) Let the numbers on the cards be \(a&lt;b.\) If \(a&lt;T&lt;b,\) the guess is always right; otherwise, it is right half of the time, regardless of the card revealed. <span class="qed" aria-label="End of proof"></span></p></div>
         </details>
     </article>
 </section>
